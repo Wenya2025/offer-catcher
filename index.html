@@ -10,8 +10,9 @@
 <body>
   <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
   <aside class="pet-dock" aria-label="互动求职宠物助手">
-    <button class="pet-toggle" id="petToggle" type="button" aria-label="打开/关闭求职助手">💬</button>
+    <button class="pet-toggle" id="petToggle" type="button" aria-label="打开求职助手" aria-expanded="false">💬</button>
     <div class="pet-panel" id="petPanel">
+      <button class="pet-panel-close" id="petClose" type="button" aria-label="关闭求职助手">×</button>
       <button class="pet-switch active" type="button" data-pet="dog">Star</button>
       <button class="pet-switch" type="button" data-pet="cat">豆芽</button>
       <button class="pet-stage" id="petStage" type="button" aria-label="点击宠物获得求职提示">
@@ -139,6 +140,7 @@
     <section class="real-needs">
       <div class="section-heading left-heading"><p class="eyebrow">REAL CAREER NEEDS</p><h2>围绕真实求职问题设计</h2><p>不止给一个分数，而是把每一个卡点变成下一步可以执行的动作。</p></div>
       <div class="needs-grid"><article><span>方向模糊</span><h3>职业方向探索</h3><p>根据可迁移能力推荐主投、成长和过渡岗位，避免只盯岗位名称。</p><button type="button" class="need-action" data-message="建议先完成示例画像，再比较三类岗位的证据差距。">查看建议</button></article><article><span>简历没反馈</span><h3>初筛问题定位</h3><p>检查关键词、项目证据、学历门槛和表达顺序，定位真正的丢分点。</p><button type="button" class="need-action" data-message="先检查目标 JD 的前 5 个高频能力是否都有经历支撑。">查看建议</button></article><article><span>面试紧张</span><h3>岗位化面试训练</h3><p>围绕目标岗位生成行为题、专业题和反问题，并提供回答结构。</p><button type="button" class="need-action" data-message="先准备 3 个 STAR 故事，分别覆盖协作、挑战和成果。">查看建议</button></article><article><span>海投低效</span><h3>投递节奏管理</h3><p>按匹配层级制定周计划，记录版本、渠道、进度和复盘结果。</p><button type="button" class="need-action" data-message="每周 5–8 个高质量投递，通常比无差别海投更可控。">查看建议</button></article></div>
+      <div id="needSuggestion" class="need-suggestion hidden" aria-live="polite"></div>
     </section>
 
     <section class="career-lab" id="careerLab">

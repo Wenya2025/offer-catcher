@@ -77,12 +77,28 @@ const petTips=[
  '连续投递没有反馈时，应先调整证据而不是扩大海投。'
 ];
 let petIndex=0;
-document.querySelector('#petToggle').addEventListener('click',()=>{
- document.querySelector('.pet-dock').classList.toggle('open');
+const petDock=document.querySelector('.pet-dock');
+const petToggle=document.querySelector('#petToggle');
+const petPanel=document.querySelector('#petPanel');
+const petClose=document.querySelector('#petClose');
+
+function updatePetAria(open){
+ petDock.classList.toggle('open', open);
+ petToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+ petToggle.setAttribute('aria-label', open ? '关闭求职助手' : '打开求职助手');
+}
+
+petToggle.addEventListener('click',()=>{
+ updatePetAria(!petDock.classList.contains('open'));
+});
+petClose.addEventListener('click',()=>{
+ updatePetAria(false);
 });
 document.querySelectorAll('.pet-switch').forEach(button=>button.addEventListener('click',()=>{
- document.querySelectorAll('.pet-switch').forEach(x=>x.classList.remove('active'));button.classList.add('active');
- document.querySelectorAll('.pet').forEach(x=>x.classList.remove('active'));document.querySelector(`.pet.${button.dataset.pet}`).classList.add('active');
+ document.querySelectorAll('.pet-switch').forEach(x=>x.classList.remove('active'));
+ button.classList.add('active');
+ document.querySelectorAll('.pet').forEach(x=>x.classList.remove('active'));
+ document.querySelector(`.pet.${button.dataset.pet}`).classList.add('active');
  document.querySelector('#petName').textContent=button.dataset.pet==='dog'?'Star':'豆芽';
  document.querySelector('#petTip').textContent=button.dataset.pet==='dog'?'Star 为你加油，今天也要有信心！':'豆芽陪你检查简历里的每个细节！';
 }));
@@ -127,8 +143,19 @@ document.querySelector('#flashCard').addEventListener('click',()=>{revealed=!rev
 document.querySelector('#nextQuestion').addEventListener('click',()=>{questionIndex=(questionIndex+1)%interviewQuestions.length;revealed=false;renderQuestion()});
 const now=new Date();document.querySelector('#footerDate').textContent=`${now.getFullYear()}年${now.getMonth()+1}月${now.getDate()}日`;
 
+const needSuggestion=document.querySelector('#needSuggestion');
 document.querySelectorAll('.need-action').forEach(button=>button.addEventListener('click',()=>{
- document.querySelector('#petTip').textContent=button.dataset.message;const stage=document.querySelector('#petStage');stage.classList.remove('excited');void stage.offsetWidth;stage.classList.add('excited');
+ const message=button.dataset.message;
+ document.querySelector('#petTip').textContent=message;
+ if(needSuggestion){
+  needSuggestion.textContent=message;
+  needSuggestion.classList.remove('hidden');
+  needSuggestion.classList.add('visible');
+ }
+ const stage=document.querySelector('#petStage');
+ stage.classList.remove('excited');
+ void stage.offsetWidth;
+ stage.classList.add('excited');
 }));
 document.querySelector('#supportForm').addEventListener('submit',event=>{
  event.preventDefault();const message=document.querySelector('#supportMessage').value.trim();const status=document.querySelector('#supportStatus');
