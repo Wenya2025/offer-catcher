@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Offer 捕手：帮助学生快速匹配合适岗位，并针对心仪岗位优化简历、提升初筛竞争力">
+  <title>Offer 捕手 | 学生求职匹配与简历优化智能体</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <aside class="pet-dock" aria-label="互动求职宠物助手">
+    <button class="pet-switch active" type="button" data-pet="dog">Star</button>
+    <button class="pet-switch" type="button" data-pet="cat">豆芽</button>
+    <button class="pet-stage" id="petStage" type="button" aria-label="点击宠物获得求职提示">
+      <span class="pet-shadow"></span>
+      <span class="pet dog active" aria-hidden="true"><i class="ear left"></i><i class="ear right"></i><i class="head"><b class="tuft"></b><b class="eye left"></b><b class="eye right"></b><b class="spark left"></b><b class="spark right"></b><b class="brow left"></b><b class="brow right"></b><b class="cheek left"></b><b class="cheek right"></b><b class="muzzle"></b><b class="nose"></b><b class="mouth"></b><b class="tongue"></b></i><i class="body"><b class="chest"></b><b class="paw left"></b><b class="paw right"></b></i><i class="tail"></i></span>
+      <span class="pet cat" aria-hidden="true"><i class="ear left"></i><i class="ear right"></i><i class="head"><b class="tuft"></b><b class="eye left"></b><b class="eye right"></b><b class="spark left"></b><b class="spark right"></b><b class="cheek left"></b><b class="cheek right"></b><b class="muzzle"></b><b class="nose"></b><b class="mouth"></b><b class="whisker left w1"></b><b class="whisker left w2"></b><b class="whisker left w3"></b><b class="whisker right w1"></b><b class="whisker right w2"></b><b class="whisker right w3"></b></i><i class="body"><b class="chest"></b><b class="paw left"></b><b class="paw right"></b></i><i class="tail"></i></span>
+    </button>
+    <div class="pet-bubble"><b id="petName">Star</b><span id="petTip">点点我，给今天的求职加点信心！</span></div>
+  </aside>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="Offer 捕手首页">
+      <span class="brand-mark">O</span>
+      <span>Offer 捕手</span>
+    </a>
+    <nav>
+      <a href="#workspace">开始匹配</a>
+      <a href="#services">核心服务</a>
+      <a href="#support">在线客服</a>
+      <span class="privacy-pill">本地分析 · 不上传简历</span>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">STUDENT CAREER COPILOT</p>
+        <h1>别海投。<br><em>捕获真正适合你的 Offer。</em></h1>
+        <p class="hero-lead">把简历拆成能力证据，把 JD 还原成真实要求。3 分钟得到岗位榜单、差距地图与一岗一版的简历优化建议。</p>
+        <div class="hero-actions">
+          <a class="button primary" href="#workspace">立即开始匹配 <span>→</span></a>
+          <button class="button ghost" id="loadDemoTop" type="button">用示例数据体验</button>
+        </div>
+        <div class="hero-proof">
+          <span><b>5维</b>可解释评分</span>
+          <span><b>8个</b>精选校招岗位</span>
+          <span><b>0次</b>简历上传云端</span>
+        </div>
+      </div>
+      <div class="radar-card" aria-label="匹配雷达示意图">
+        <div class="card-top"><span>岗位匹配雷达</span><span class="live-dot">实时分析</span></div>
+        <div class="radar-visual">
+          <div class="orbit orbit-1"></div><div class="orbit orbit-2"></div><div class="orbit orbit-3"></div>
+          <div class="radar-shape"></div>
+          <span class="axis a1">硬技能 88</span><span class="axis a2">项目 82</span><span class="axis a3">学历 95</span><span class="axis a4">软实力 76</span><span class="axis a5">偏好 90</span>
+          <div class="radar-score"><strong>86</strong><small>捕获概率</small></div>
+        </div>
+        <div class="mini-job"><span class="job-icon">数</span><div><b>数据产品实习生</b><small>星河科技 · 上海</small></div><strong>高匹配</strong></div>
+      </div>
+    </section>
+
+    <section class="audience-gateway focus-gateway" id="services">
+      <div class="gateway-intro"><p class="eyebrow">TWO CORE PROBLEMS</p><h2>先找到合适岗位，<br>再让简历更有命中力。</h2><p>围绕学生真实求职路径，只解决两个关键问题：从海量岗位中筛出值得投的机会，以及判断简历与目标 JD 的差距。</p></div>
+      <div class="gateway-cards">
+        <article class="gateway-card seeker active"><span>01 · 岗位搜寻</span><h3>减少在海量岗位中反复筛选</h3><ul><li>结合专业、技能、经历与职业兴趣</li><li>输出 Top 匹配岗位和推荐理由</li><li>区分优先投递、成长投递与储备岗位</li></ul><a href="#workspace">生成岗位榜单 →</a></article>
+        <article class="gateway-card resume-focus"><span>02 · 初筛提升</span><h3>看清简历与心仪 JD 的真实差距</h3><ul><li>五维匹配评分与证据缺口</li><li>识别隐性要求和核心关键词</li><li>给出不虚构的一岗一版修改建议</li></ul><a href="#workspace">诊断目标岗位 →</a></article>
+      </div>
+    </section>
+
+    <section class="workflow legacy-workflow" id="how">
+      <article><span>01</span><div><b>读取能力证据</b><p>识别教育、技能、项目与量化成果，而不只数关键词。</p></div></article>
+      <article><span>02</span><div><b>解码岗位需求</b><p>区分硬门槛、加分项与 JD 背后的工作任务。</p></div></article>
+      <article><span>03</span><div><b>生成行动方案</b><p>给出匹配排名、证据缺口、改写建议和投递顺序。</p></div></article>
+    </section>
+
+    <section class="workspace" id="workspace">
+      <div class="section-heading">
+        <p class="eyebrow">MATCHING WORKSPACE</p>
+        <h2>建立你的求职坐标</h2>
+        <p>你提供事实，智能体负责比较。所有结果仅供求职决策参考。</p>
+      </div>
+
+      <div class="input-grid">
+        <div class="panel resume-panel">
+          <div class="panel-head"><span class="step">1</span><div><h3>简历与经历</h3><p>粘贴文本，或读取 TXT / MD 文件</p></div></div>
+          <label class="upload-zone" for="resumeFile">
+            <input id="resumeFile" type="file" accept=".txt,.md,.csv">
+            <span class="upload-icon">↥</span>
+            <b>选择本地文件</b><small>文件内容只在当前浏览器处理</small>
+          </label>
+          <textarea id="resumeText" rows="12" placeholder="建议包含：教育背景、技能、项目/实习经历、成果数据、证书……"></textarea>
+          <button class="text-button" id="loadDemo" type="button">没有简历？载入示例学生档案</button>
+        </div>
+
+        <div class="panel preference-panel">
+          <div class="panel-head"><span class="step">2</span><div><h3>求职偏好</h3><p>帮助智能体排除“能力匹配但你不想去”的岗位</p></div></div>
+          <label>目标方向<select id="direction"><option value="all">开放探索</option><option value="product">产品 / 运营</option><option value="data">数据分析</option><option value="tech">技术研发</option><option value="marketing">市场 / 咨询</option></select></label>
+          <label>期望城市<select id="city"><option value="不限">不限</option><option>北京</option><option>上海</option><option>深圳</option><option>杭州</option><option>广州</option></select></label>
+          <fieldset><legend>工作偏好（可多选）</legend><div class="chips"><label><input type="checkbox" value="成长快" checked><span>成长快</span></label><label><input type="checkbox" value="数据驱动" checked><span>数据驱动</span></label><label><input type="checkbox" value="用户研究"><span>用户研究</span></label><label><input type="checkbox" value="技术深度"><span>技术深度</span></label><label><input type="checkbox" value="稳定规范"><span>稳定规范</span></label></div></fieldset>
+          <label>心仪岗位 JD（选填）<textarea id="customJd" rows="6" placeholder="粘贴一个具体 JD，它会作为“自定义目标岗位”加入匹配榜单。"></textarea></label>
+          <button class="button primary full" id="analyzeBtn" type="button">启动匹配智能体 <span>→</span></button>
+          <p class="form-note">评分基于公开规则和文本证据，不代表企业录用概率。</p>
+        </div>
+      </div>
+
+      <section id="results" class="results hidden" aria-live="polite">
+        <div class="agent-status"><span class="pulse"></span><b>3 个分析代理已完成协作</b><span>画像解析 → JD 解码 → 证据校验</span></div>
+        <div class="profile-strip">
+          <div><small>候选人画像</small><h3 id="profileTitle">复合型潜力候选人</h3><p id="profileSummary"></p></div>
+          <div class="profile-tags" id="profileTags"></div>
+        </div>
+
+        <div class="result-layout">
+          <div class="ranking-panel">
+            <div class="result-head"><div><p class="eyebrow">TOP MATCHES</p><h2>岗位捕获榜</h2></div><span id="jobCount">8 个岗位</span></div>
+            <div id="jobList" class="job-list"></div>
+          </div>
+          <aside class="detail-panel" id="jobDetail">
+            <div class="empty-detail"><span>◎</span><h3>选择一个岗位</h3><p>查看五维评分、匹配证据和简历优化方案。</p></div>
+          </aside>
+        </div>
+      </section>
+    </section>
+
+    <section class="principles legacy-principles">
+      <p class="eyebrow">BUILT FOR TRUST</p><h2>好的建议，必须有证据边界</h2>
+      <div class="principle-grid"><article><span>01</span><h3>不虚构经历</h3><p>没有数字就标记“待补充”，不会替你编造增长率或项目成果。</p></article><article><span>02</span><h3>评分可解释</h3><p>技能、项目、学历、软实力和偏好分别计分，结论可追溯到文本。</p></article><article><span>03</span><h3>隐私优先</h3><p>Demo 在浏览器本地运行，不存储、不上传简历与岗位文本。</p></article></div>
+    </section>
+
+    <section class="method-trust-grid">
+      <article class="compact-method"><div><p class="eyebrow">HOW IT WORKS</p><h2>三步完成有效匹配</h2></div><ol><li><span>01</span><b>读取能力证据</b><p>识别经历、技能和真实成果。</p></li><li><span>02</span><b>解码岗位任务</b><p>区分硬门槛、任务与加分项。</p></li><li><span>03</span><b>生成行动方案</b><p>给出缺口、改写与投递顺序。</p></li></ol></article>
+      <article class="compact-trust"><div><p class="eyebrow">BUILT FOR TRUST</p><h2>建议必须有边界</h2></div><div class="trust-pills"><span><b>不虚构</b> 缺失数据明确标记</span><span><b>可解释</b> 每个分数都有证据</span><span><b>隐私优先</b> 简历仅在本地分析</span></div></article>
+    </section>
+
+    <section class="real-needs">
+      <div class="section-heading left-heading"><p class="eyebrow">REAL CAREER NEEDS</p><h2>围绕真实求职问题设计</h2><p>不止给一个分数，而是把每一个卡点变成下一步可以执行的动作。</p></div>
+      <div class="needs-grid"><article><span>方向模糊</span><h3>职业方向探索</h3><p>根据可迁移能力推荐主投、成长和过渡岗位，避免只盯岗位名称。</p><button type="button" class="need-action" data-message="建议先完成示例画像，再比较三类岗位的证据差距。">查看建议</button></article><article><span>简历没反馈</span><h3>初筛问题定位</h3><p>检查关键词、项目证据、学历门槛和表达顺序，定位真正的丢分点。</p><button type="button" class="need-action" data-message="先检查目标 JD 的前 5 个高频能力是否都有经历支撑。">查看建议</button></article><article><span>面试紧张</span><h3>岗位化面试训练</h3><p>围绕目标岗位生成行为题、专业题和反问题，并提供回答结构。</p><button type="button" class="need-action" data-message="先准备 3 个 STAR 故事，分别覆盖协作、挑战和成果。">查看建议</button></article><article><span>海投低效</span><h3>投递节奏管理</h3><p>按匹配层级制定周计划，记录版本、渠道、进度和复盘结果。</p><button type="button" class="need-action" data-message="每周 5–8 个高质量投递，通常比无差别海投更可控。">查看建议</button></article></div>
+    </section>
+
+    <section class="career-lab" id="careerLab">
+      <div class="section-heading left-heading">
+        <p class="eyebrow">CAREER GROWTH LAB</p>
+        <h2>从“找到岗位”到“拿下机会”</h2>
+        <p>匹配只是起点。Offer 捕手把准备过程拆成可以完成、可以打勾、可以持续升级的小任务。</p>
+      </div>
+      <div class="lab-grid">
+        <article class="lab-card featured">
+          <span class="lab-index">01 / TODAY</span><h3>今日求职作战室</h3>
+          <div class="mission" data-points="15"><button type="button" class="check-btn">✓</button><div><b>完善一条项目成果</b><p>补齐真实的数据规模、个人动作和结果。</p></div><strong>+15</strong></div>
+          <div class="mission" data-points="20"><button type="button" class="check-btn">✓</button><div><b>精读一个目标 JD</b><p>标记硬门槛、核心任务与加分项。</p></div><strong>+20</strong></div>
+          <div class="mission" data-points="25"><button type="button" class="check-btn">✓</button><div><b>完成一次模拟投递</b><p>生成定制版本并检查真实性。</p></div><strong>+25</strong></div>
+          <div class="xp-line"><span>今日成长值</span><div><i id="xpBar"></i></div><b id="xpValue">0 / 60 XP</b></div>
+        </article>
+        <article class="lab-card"><span class="lab-index">02 / ROADMAP</span><h3>能力升级路线</h3><div class="skill-route"><span class="done">简历画像</span><i></i><span class="current">岗位证据</span><i></i><span>模拟面试</span><i></i><span>投递复盘</span></div><p class="lab-note">当前建议：先建立 3 条可量化的项目证据，再扩大岗位范围。</p></article>
+        <article class="lab-card"><span class="lab-index">03 / INTERVIEW</span><h3>面试闪卡</h3><div class="flash-card" id="flashCard"><small>行为面试题</small><b id="flashQuestion">讲一次你用数据推动决策的经历。</b><p id="flashAnswer">点击卡片查看回答结构</p></div><button class="mini-action" id="nextQuestion" type="button">换一道题 ↻</button></article>
+        <article class="lab-card"><span class="lab-index">04 / TRACKER</span><h3>投递进度仪表</h3><div class="tracker-stats"><div><strong>8</strong><span>已收藏</span></div><div><strong>3</strong><span>待定制</span></div><div><strong>1</strong><span>已投递</span></div></div><div class="tracker-wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p class="lab-note">建议每周控制在 5–8 个高质量投递，并记录反馈。</p></article>
+      </div>
+    </section>
+
+    <section class="insight-band">
+      <div><p class="eyebrow">SMART REMINDER</p><h2>匹配分不是终点，<br>证据强度才是通行证。</h2></div>
+      <div class="insight-list"><p><span>01</span>每个关键词后面都应有一段经历支撑。</p><p><span>02</span>优先写清自己的动作，而不是团队的成果。</p><p><span>03</span>所有数字都应能在面试中解释来源。</p></div>
+    </section>
+
+    <section class="support-zone" id="support">
+      <div class="support-copy"><p class="eyebrow">ONLINE SUPPORT</p><h2>求职路上有问题，找 Star 与豆芽</h2><p>可以反馈岗位匹配、简历诊断、使用问题或希望增加的功能。当前体验版在本地生成受理回执，不会发送简历内容。</p><div class="support-hours"><span>响应时间</span><b>工作日 09:00–18:00</b><span>常见问题</span><b>岗位推荐 · 简历评分 · 隐私保护</b></div></div>
+      <form class="support-form" id="supportForm"><div class="support-row"><label>当前阶段<select id="supportRole"><option>寻找实习</option><option>应届校招</option><option>准备转岗</option><option>暂未明确方向</option></select></label><label>问题类型<select id="supportType"><option>岗位匹配</option><option>简历诊断</option><option>隐私与文件</option><option>功能使用</option><option>意见建议</option></select></label></div><label>请告诉我们具体情况<textarea id="supportMessage" rows="5" placeholder="例如：希望增加哪些岗位、哪个评分不容易理解、简历建议是否足够具体……"></textarea></label><div class="support-submit"><span id="supportStatus">不会上传简历正文，请放心反馈。</span><button class="button primary" type="submit">提交反馈 <span>→</span></button></div></form>
+    </section>
+  </main>
+
+  <footer class="site-footer"><div class="footer-main"><div class="brand"><span class="brand-mark">O</span><span>Offer 捕手</span></div><p>面向学生的岗位匹配与简历初筛提升智能体</p><a href="#top">回到顶部 ↑</a></div><div class="footer-meta"><span>更新日期：<b id="footerDate">2026年6月12日</b></span><span>运营地址：上海市杨浦区 · 青年职业服务中心</span><span>版本：V3.1 Star & 豆芽</span><span>客服：offer-catcher@example.com</span></div></footer>
+  <script src="app.js"></script>
+</body>
+</html>
