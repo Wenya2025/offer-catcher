@@ -57,12 +57,12 @@ function renderResults(text){
  document.querySelectorAll('.job-card').forEach(el=>el.addEventListener('click',()=>showDetail(el.dataset.id,text,el)));showDetail(currentResults[0].id,text,document.querySelector('.job-card'));
 }
 function showDetail(id,text,el){document.querySelectorAll('.job-card').forEach(x=>x.classList.remove('active'));if(el)el.classList.add('active');const j=currentResults.find(x=>x.id===id);const original=findProjectSentence(text);const rewrite=makeRewrite(original,j);
- document.querySelector('#jobDetail').innerHTML=`<div class="detail-header"><div class="job-logo">${escapeHtml(j.company[0])}</div><div><h2>${escapeHtml(j.title)}</h2><p>${escapeHtml(j.company)} · ${escapeHtml(j.city)}｜${escapeHtml(j.tasks)}</p></div><div class="big-score"><strong>${j.score}</strong><small>综合匹配 / 100</small></div></div><div class="score-bars">${Object.entries(j.dimensions).map(([k,v])=>`<div class="score-row"><span>${k}</span><div class="bar"><i style="width:${v}%"></i></div><b>${v}</b></div>`).join('')}</div><div class="detail-section"><h3>为什么匹配</h3><div class="evidence-grid"><div class="evidence-box"><b>已有证据</b><p>${j.matched.length?j.matched.map(escapeHtml).join('、'):'尚未识别直接技能证据'}</p></div><div class="evidence-box gap"><b>优先补齐</b><p>${j.missing.length?j.missing.slice(0,3).map(escapeHtml).join('、'):'核心技能覆盖较完整，可强化成果表达'}</p></div></div></div><div class="detail-section"><h3>JD 隐性任务</h3><p style="font-size:12px;color:#53635b">${escapeHtml(j.tasks)} 这意味着筛选者不仅看工具名，还会寻找“发现问题 → 推动行动 → 验证结果”的完整证据链。</p></div><div class="detail-section"><h3>一岗一版 · 原子化改写</h3><div class="rewrite"><small>原句</small><p>${escapeHtml(original)}</p><small>建议表达</small><p class="after">${escapeHtml(rewrite)}</p></div><p class="warning">真实性提示：方括号内容必须由本人补充真实数据，不能直接虚构。</p></div><div class="detail-section"><h3>投递策略</h3><p style="font-size:12px;color:#53635b">${j.score>=80?'优先投递：核心条件已形成证据闭环，建议 48 小时内完成定制。':j.score>=65?'成长投递：先补齐 1–2 项关键证据，再提交针对性版本。':'储备岗位：当前差距较大，先完成相关项目或课程作品。'}</p></div><div class="detail-actions"><button class="button ghost" type="button" onclick="window.print()">打印 / 存为 PDF</button><button class="button primary" type="button" id="copyReport">复制诊断摘要</button></div>`;
+ document.querySelector('#jobDetail').innerHTML=`<div class="detail-header"><div class="job-logo">${escapeHtml(j.company[0])}</div><div><h2>${escapeHtml(j.title)}</h2><p>${escapeHtml(j.company)} · ${escapeHtml(j.city)}｜${escapeHtml(j.tasks)}</p></div><div class="big-score"><strong>${j.score}</strong><small>综合匹配 / 100</small></div></div><div class="score-bars">${Object.entries(j.dimensions).map(([k,v])=>`<div class="score-row"><span>${k}</span><div class="bar"><i style="width:${v}%"></i></div><b>${v}</b></div>`).join('')}</div><div class="detail-section"><h3>为什么匹配</h3><div class="evidence-grid"><div class="evidence-box"><b>已有证据</b><p>${j.matched.length?j.matched.map(escapeHtml).join('、'):'尚未识别直接技能证据'}</p></div><div class="evidence-box gap"><b>优先补齐</b><p>${j.missing.length?j.missing.slice(0,3).map(escapeHtml).join('、'):'核心技能覆盖较完整，可强化成果表达'}</p></div></div></div><div class="detail-section"><h3>JD 隐性任务</h3><p style="font-size:12px;color:#53635b">${escapeHtml(j.tasks)} 这意味着筛选者不仅看工具名，还会寻找“发现问题 → 推动行动 → 验证结果”的完整证据链。</p></div><div class="detail-section"><h3>一岗一版 · 黄金敲击改写</h3><div class="rewrite-panel"><div class="rewrite-step"><small>原句（你当前的表述）</small><p class="original">${escapeHtml(original)}</p></div><div class="rewrite-step"><small>痛点诊断</small><p class="diagnosis">${escapeHtml(rewrite.diagnosis)}</p></div><div class="rewrite-step"><small>提问引导（AI 帮你补充细节）</small><p class="guidance">${escapeHtml(rewrite.guidance)}</p></div><div class="rewrite-step"><small>建议改写（结合你的真实数据）</small><p class="after">${escapeHtml(rewrite.suggested)}</p></div></div><p class="warning">⚠️ 重要提示：方括号内容必须由本人补充真实数据，不能直接虚构。整个改写都应基于你的真实经历。</p></div><div class="detail-section"><h3>投递策略</h3><p style="font-size:12px;color:#53635b">${j.score>=80?'优先投递：核心条件已形成证据闭环，建议 48 小时内完成定制。':j.score>=65?'成长投递：先补齐 1–2 项关键证据，再提交针对性版本。':'储备岗位：当前差距较大，先完成相关项目或课程作品。'}</p></div><div class="detail-actions"><button class="button ghost" type="button" onclick="window.print()">打印 / 存为 PDF</button><button class="button primary" type="button" id="copyReport">复制诊断摘要</button></div>`;
  document.querySelector('#copyReport').onclick=()=>copyReport(j,rewrite);
 }
 function findProjectSentence(text){const lines=text.split(/[\n。]/).map(x=>x.trim()).filter(x=>x.length>12);return lines.find(x=>/项目|负责|使用|参与|运营/.test(x))||lines[0]||'简历中尚未识别到可改写的项目经历。'}
-function makeRewrite(original,j){const action=j.direction==='product'?'围绕目标用户完成需求拆解并推动方案落地':j.direction==='data'?'使用数据工具完成清洗、分析与可视化并输出业务建议':j.direction==='tech'?'负责核心模块开发、测试与迭代优化':'开展调研并推动策略执行与效果复盘';const hasNum=/\d/.test(original);return `${action}，${hasNum?'保留原文中的真实规模与成果数据':'覆盖[真实样本/数据规模]'}，最终实现[本人可验证的结果指标]；相关证据：${j.matched.slice(0,3).join('、')||'待补充'}。`}
-async function copyReport(j,rewrite){const t=`Offer 捕手诊断｜${j.title}\n综合匹配：${j.score}/100\n已有证据：${j.matched.join('、')||'无'}\n能力缺口：${j.missing.join('、')||'无明显缺口'}\n建议表达：${rewrite}\n提示：匹配分仅用于比较，方括号须替换为真实数据。`;try{await navigator.clipboard.writeText(t);document.querySelector('#copyReport').textContent='已复制'}catch{alert(t)}}
+function makeRewrite(original,j){const action=j.direction==='product'?'围绕目标用户完成需求拆解并推动方案落地':j.direction==='data'?'应用[技术工具]完成数据清洗、分析与可视化，输出[业务决策]':j.direction==='tech'?'负责[核心模块]开发，通过[技术方案]实现[性能指标]提升':'开展[调研方法]并推动[策略执行]';const hasNum=/\d/.test(original);const impact=j.matched.slice(0,2).join('、')||'待补充';return{diagnosis:(()=>{if(/数据|指标|分析|看板/.test(original)&&!/数字|\d/.test(original))return '此处缺少真实的数据规模或量化指标。';if(/项目|负责/.test(original)&&!/我|我们/.test(original))return '缺少主语，不清楚你的具体动作。';if(/使用|用/.test(original)&&!/结果|效果|改进/.test(original))return '有工具但无结果，缺乏影响证据。';return '缺少完整的问题→动作→结果的因果链条。'})(),guidance:(()=>{if(j.direction==='product')return '你用什么工具（如Axure、Figma）完成了什么原型？这个原型为用户解决了什么问题？带来了什么数据提升？';if(j.direction==='data')return '你用什么数据工具和语言（SQL、Python）清洗或分析了多大规模的数据集？这个分析给业务带来了什么决策改变？';if(j.direction==='tech')return '你负责开发的模块或功能的核心逻辑是什么？这次开发相比前版本有什么性能或用户体验的提升？';return '你当时用了什么具体方法？结果是什么？其他人是否同意你的方案？'})(),suggested:`${action}，${hasNum?'基于原文的真实规模数据':'覆盖[真实样本数/数据规模]'}，最终实现[可验证的结果指标，如提升了xx%或获得了xx反馈]；核心证据包括${impact}。`}}
+async function copyReport(j,rewrite){const t=`Offer 捕手诊断｜${j.title}\n综合匹配：${j.score}/100\n已有证据：${j.matched.join('、')||'无'}\n能力缺口：${j.missing.join('、')||'无明显缺口'}\n\n改写建议：\n痛点诊断：${rewrite.diagnosis}\n\nAI提问：${rewrite.guidance}\n\n改写后：${rewrite.suggested}\n\n提示：匹配分仅用于比较，方括号须替换为真实数据。`;try{await navigator.clipboard.writeText(t);document.querySelector('#copyReport').textContent='已复制'}catch{alert(t)}}
 
 const petTips=[
  '加油！今天也离理想 Offer 更近一步。',
@@ -77,6 +77,9 @@ const petTips=[
  '连续投递没有反馈时，应先调整证据而不是扩大海投。'
 ];
 let petIndex=0;
+document.querySelector('#petToggle').addEventListener('click',()=>{
+ document.querySelector('.pet-dock').classList.toggle('open');
+});
 document.querySelectorAll('.pet-switch').forEach(button=>button.addEventListener('click',()=>{
  document.querySelectorAll('.pet-switch').forEach(x=>x.classList.remove('active'));button.classList.add('active');
  document.querySelectorAll('.pet').forEach(x=>x.classList.remove('active'));document.querySelector(`.pet.${button.dataset.pet}`).classList.add('active');
@@ -93,14 +96,34 @@ document.querySelectorAll('.mission').forEach(mission=>mission.querySelector('.c
  document.querySelector('#xpValue').textContent=`${xp} / 60 XP`;document.querySelector('#xpBar').style.width=`${xp/60*100}%`;
 }));
 const interviewQuestions=[
- ['讲一次你用数据推动决策的经历。','用 STAR：背景 → 你的分析动作 → 关键数据 → 决策结果。'],
- ['你如何处理团队中的意见分歧？','说明共同目标、你如何获取事实、促成方案以及复盘。'],
- ['为什么选择这个岗位？','连接个人经历、岗位核心任务与下一阶段成长目标。'],
- ['讲一次失败或结果不及预期的项目。','重点说明判断失误、修正动作和可复用的经验。']
+ {q:'讲一次你用数据推动决策的经历。',a:'用 STAR：背景 → 你的分析动作 → 关键数据 → 决策结果。',follow:['你当时如何确保你清洗的数据是没有偏误的？','如果其他部门不同意你的数据结论，你该怎么推进？','这次分析的数据规模是多少？你用了哪些工具？']},
+ {q:'你如何处理团队中的意见分歧？',a:'说明共同目标、你如何获取事实、促成方案以及复盘。',follow:['能举个你推翻别人意见的例子吗？','如果你的方案失败了，你会怎么处理？','团队中有人拒绝执行你的决定，怎么办？']},
+ {q:'为什么选择这个岗位？',a:'连接个人经历、岗位核心任务与下一阶段成长目标。',follow:['你对这个行业的理解有多深？','如果这个岗位的工作内容和你想象的不一样，你会怎么做？','你做过类似的项目吗？']},
+ {q:'讲一次失败或结果不及预期的项目。',a:'重点说明判断失误、修正动作和可复用的经验。',follow:['失败的根本原因是什么？你承担了多少责任？','这个教训你如何应用到后续工作中？','如果再来一次，你会怎么做不同？']}
 ];
-let questionIndex=0,revealed=false;
-function renderQuestion(){const q=interviewQuestions[questionIndex];document.querySelector('#flashQuestion').textContent=q[0];document.querySelector('#flashAnswer').textContent=revealed?q[1]:'点击卡片查看回答结构';document.querySelector('#flashCard').classList.toggle('reveal',revealed)}
-document.querySelector('#flashCard').addEventListener('click',()=>{revealed=!revealed;renderQuestion()});
+let questionIndex=0,revealed=false,showFollowup=false;
+function renderQuestion(){
+ const q=interviewQuestions[questionIndex];
+ document.querySelector('#flashQuestion').textContent=q.q;
+ document.querySelector('#flashAnswer').textContent=revealed?q.a:'点击卡片查看回答结构';
+ const followContainer=document.querySelector('#flashFollowup');
+ if(followContainer){
+  if(revealed&&!showFollowup){
+   followContainer.innerHTML=`<div class="followup-prompt"><span class="label">HR 可能追问：</span><button class="reveal-followup" type="button">查看魔鬼追问 ↓</button></div>`;
+   followContainer.querySelector('.reveal-followup').addEventListener('click',()=>{showFollowup=true;renderFollowup(q.follow);});
+  }else if(revealed&&showFollowup){
+   renderFollowup(q.follow);
+  }else{
+   followContainer.innerHTML='';
+  }
+ }
+ document.querySelector('#flashCard').classList.toggle('reveal',revealed);
+}
+function renderFollowup(follows){
+ const followContainer=document.querySelector('#flashFollowup');
+ followContainer.innerHTML=`<div class="followup-questions"><span class="label">模拟魔鬼追问（HR常问）：</span><ul>${follows.map((f,i)=>`<li><span>${i+1}.</span>${escapeHtml(f)}</li>`).join('')}</ul><p class="followup-tip">💡 面试前建议为每个追问都准备一个具体例子，避免回答太通用。</p></div>`;
+}
+document.querySelector('#flashCard').addEventListener('click',()=>{revealed=!revealed;showFollowup=false;renderQuestion()});
 document.querySelector('#nextQuestion').addEventListener('click',()=>{questionIndex=(questionIndex+1)%interviewQuestions.length;revealed=false;renderQuestion()});
 const now=new Date();document.querySelector('#footerDate').textContent=`${now.getFullYear()}年${now.getMonth()+1}月${now.getDate()}日`;
 

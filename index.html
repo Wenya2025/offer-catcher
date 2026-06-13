@@ -10,14 +10,17 @@
 <body>
   <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
   <aside class="pet-dock" aria-label="互动求职宠物助手">
-    <button class="pet-switch active" type="button" data-pet="dog">Star</button>
-    <button class="pet-switch" type="button" data-pet="cat">豆芽</button>
-    <button class="pet-stage" id="petStage" type="button" aria-label="点击宠物获得求职提示">
-      <span class="pet-shadow"></span>
-      <span class="pet dog active" aria-hidden="true"><i class="ear left"></i><i class="ear right"></i><i class="head"><b class="tuft"></b><b class="eye left"></b><b class="eye right"></b><b class="spark left"></b><b class="spark right"></b><b class="brow left"></b><b class="brow right"></b><b class="cheek left"></b><b class="cheek right"></b><b class="muzzle"></b><b class="nose"></b><b class="mouth"></b><b class="tongue"></b></i><i class="body"><b class="chest"></b><b class="paw left"></b><b class="paw right"></b></i><i class="tail"></i></span>
-      <span class="pet cat" aria-hidden="true"><i class="ear left"></i><i class="ear right"></i><i class="head"><b class="tuft"></b><b class="eye left"></b><b class="eye right"></b><b class="spark left"></b><b class="spark right"></b><b class="cheek left"></b><b class="cheek right"></b><b class="muzzle"></b><b class="nose"></b><b class="mouth"></b><b class="whisker left w1"></b><b class="whisker left w2"></b><b class="whisker left w3"></b><b class="whisker right w1"></b><b class="whisker right w2"></b><b class="whisker right w3"></b></i><i class="body"><b class="chest"></b><b class="paw left"></b><b class="paw right"></b></i><i class="tail"></i></span>
-    </button>
-    <div class="pet-bubble"><b id="petName">Star</b><span id="petTip">点点我，给今天的求职加点信心！</span></div>
+    <button class="pet-toggle" id="petToggle" type="button" aria-label="打开/关闭求职助手">💬</button>
+    <div class="pet-panel" id="petPanel">
+      <button class="pet-switch active" type="button" data-pet="dog">Star</button>
+      <button class="pet-switch" type="button" data-pet="cat">豆芽</button>
+      <button class="pet-stage" id="petStage" type="button" aria-label="点击宠物获得求职提示">
+        <span class="pet-shadow"></span>
+        <span class="pet dog active" aria-hidden="true"><i class="ear left"></i><i class="ear right"></i><i class="head"><b class="tuft"></b><b class="eye left"></b><b class="eye right"></b><b class="spark left"></b><b class="spark right"></b><b class="brow left"></b><b class="brow right"></b><b class="cheek left"></b><b class="cheek right"></b><b class="muzzle"></b><b class="nose"></b><b class="mouth"></b><b class="tongue"></b></i><i class="body"><b class="chest"></b><b class="paw left"></b><b class="paw right"></b></i><i class="tail"></i></span>
+        <span class="pet cat" aria-hidden="true"><i class="ear left"></i><i class="ear right"></i><i class="head"><b class="tuft"></b><b class="eye left"></b><b class="eye right"></b><b class="spark left"></b><b class="spark right"></b><b class="cheek left"></b><b class="cheek right"></b><b class="muzzle"></b><b class="nose"></b><b class="mouth"></b><b class="whisker left w1"></b><b class="whisker left w2"></b><b class="whisker left w3"></b><b class="whisker right w1"></b><b class="whisker right w2"></b><b class="whisker right w3"></b></i><i class="body"><b class="chest"></b><b class="paw left"></b><b class="paw right"></b></i><i class="tail"></i></span>
+      </button>
+      <div class="pet-bubble"><b id="petName">Star</b><span id="petTip">点点我，给今天的求职加点信心！</span></div>
+    </div>
   </aside>
   <header class="topbar">
     <a class="brand" href="#top" aria-label="Offer 捕手首页">
@@ -153,7 +156,7 @@
           <div class="xp-line"><span>今日成长值</span><div><i id="xpBar"></i></div><b id="xpValue">0 / 60 XP</b></div>
         </article>
         <article class="lab-card"><span class="lab-index">02 / ROADMAP</span><h3>能力升级路线</h3><div class="skill-route"><span class="done">简历画像</span><i></i><span class="current">岗位证据</span><i></i><span>模拟面试</span><i></i><span>投递复盘</span></div><p class="lab-note">当前建议：先建立 3 条可量化的项目证据，再扩大岗位范围。</p></article>
-        <article class="lab-card"><span class="lab-index">03 / INTERVIEW</span><h3>面试闪卡</h3><div class="flash-card" id="flashCard"><small>行为面试题</small><b id="flashQuestion">讲一次你用数据推动决策的经历。</b><p id="flashAnswer">点击卡片查看回答结构</p></div><button class="mini-action" id="nextQuestion" type="button">换一道题 ↻</button></article>
+        <article class="lab-card"><span class="lab-index">03 / INTERVIEW</span><h3>面试闪卡</h3><div class="flash-card" id="flashCard"><small>行为面试题</small><b id="flashQuestion">讲一次你用数据推动决策的经历。</b><p id="flashAnswer">点击卡片查看回答结构</p></div><div id="flashFollowup"></div><button class="mini-action" id="nextQuestion" type="button">换一道题 ↻</button></article>
         <article class="lab-card"><span class="lab-index">04 / TRACKER</span><h3>投递进度仪表</h3><div class="tracker-stats"><div><strong>8</strong><span>已收藏</span></div><div><strong>3</strong><span>待定制</span></div><div><strong>1</strong><span>已投递</span></div></div><div class="tracker-wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p class="lab-note">建议每周控制在 5–8 个高质量投递，并记录反馈。</p></article>
       </div>
     </section>
